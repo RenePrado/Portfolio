@@ -2,12 +2,130 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Design tokens — light is the :root default, .dark overrides.
+   The theme class is applied to the app wrapper div in App.jsx. */
+:root {
+  --bg: #f5f0e8;
+  --surface: #fffdf9;
+  --text: #1a1a1a;
+  --text-2: #5c5046;
+  --border: #c9bda6;
+  --accent: #b4440e;
+  --panel-warm: #d9cbb0;
+  --focus: #b4440e;
+}
+
+.dark {
+  --bg: #1c1814;
+  --surface: #242018;
+  --text: #f0ebe1;
+  --text-2: #a89f94;
+  --border: #3d342a;
+  --accent: #e8905a;
+  --panel-warm: #2b2119;
+  --focus: #e8905a;
+}
+
 html {
   scroll-behavior: smooth;
+  font-synthesis: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+::selection {
+  background-color: var(--accent);
+  color: var(--bg);
+}
+
+/* Visible focus ring using the focus token */
+.focus-ring:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Nav link underline (scrollspy active state) */
+.nav-underline {
+  position: relative;
+}
+.nav-underline::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  height: 1px;
+  width: 100%;
+  background-color: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 300ms ease;
+}
+.nav-underline.is-active::after,
+.nav-underline:hover::after {
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-underline::after {
+    transition: none;
+  }
+}
+
+@layer components {
+  /* Shared layout tokens */
+  .container-x {
+    @apply mx-auto w-full max-w-[1200px] px-5 md:px-10 lg:px-20;
+  }
+  .section-y {
+    @apply py-10 lg:py-16;
+  }
+  .text-meta {
+    @apply font-mono text-[12px];
+  }
+  /* Translucent theme background for the frosted header */
+  .bg-frost {
+    background-color: color-mix(in srgb, var(--bg) 85%, transparent);
+  }
+}
+
+/* Offline filmstrip marquee */
+@keyframes filmstrip {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
+.animate-filmstrip {
+  animation: filmstrip 34s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-filmstrip {
+    animation: none;
+  }
+}
+
+/* Theme cross-fade via View Transitions API */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 300ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.theme-transition *,
+html.theme-transition *::before,
+html.theme-transition *::after {
+  transition:
+    background-color 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 300ms cubic-bezier(0.22, 1, 0.36, 1) !important;
 }

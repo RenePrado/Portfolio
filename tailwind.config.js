@@ -5,17 +5,18 @@ export default {
   theme: {
     extend: {
       colors: {
-        navy: {
-          950: '#050816',
-          900: '#07111f',
-          800: '#0c1729',
-          700: '#12243f'
-        },
-        accent: '#39d0ff',
-        accentGreen: '#38f0b2'
+        bg: 'var(--bg)',
+        surface: 'var(--surface)',
+        ink: 'var(--text)',
+        ink2: 'var(--text-2)',
+        line: 'var(--border)',
+        accent: 'var(--accent)',
+        panel: 'var(--panel-warm)'
       },
-      boxShadow: {
-        glow: '0 0 40px rgba(57, 208, 255, 0.2)'
+      fontFamily: {
+        display: ['Fraunces', 'Georgia', 'serif'],
+        sans: ['Inter', 'system-ui', 'sans-serif'],
+        mono: ['"IBM Plex Mono"', 'ui-monospace', 'monospace']
       }
     }
   },
