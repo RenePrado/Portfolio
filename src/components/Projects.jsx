@@ -98,8 +98,9 @@ const projects = [
     description:
       'AI-assisted academic platform that compares student curriculum PDFs against official target programs using a pretrained sentence-embedding model, classifying transferable courses with one-click PDF export.',
     stack: ['Next.js', 'React', 'Tailwind CSS', 'Supabase'],
-    href: null,
+    href: 'https://curriculum-comparison-system.vercel.app/',
     featured: false,
+    image: 'https://res.cloudinary.com/ejgrpxy1/image/upload/v1796888040/Project_2.jpg',
   },
 ];
 
@@ -175,7 +176,21 @@ export default function Projects() {
             {rest.map((project, i) => (
               <motion.article key={project.title} {...block((i + 1) * 0.1)} className="flex flex-col">
                 <PreviewFrame label={project.title}>
-                  <MockUI />
+                  {project.image ? (
+                    <div className="absolute inset-0 bg-[#E4E9F1]">
+                      <img
+                        src={project.image}
+                        alt={project.title}
+                        width={1200}
+                        height={750}
+                        loading="lazy"
+                        decoding="async"
+                        className="block h-full w-full object-fill"
+                      />
+                    </div>
+                  ) : (
+                    <MockUI />
+                  )}
                 </PreviewFrame>
                 <p className="mt-5 font-mono text-xs tracking-wider text-[#C25934]">{project.index}</p>
                 <h3 className="mt-2 font-display text-2xl font-medium leading-tight text-ink">
